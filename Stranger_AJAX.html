@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AJAX Name Checker</title>
+
+<script>
+function checkName() {
+    var name = document.getElementById("username").value;
+
+    var xhr = new XMLHttpRequest();
+    xhr.open("GET", "NameServlet?username=" + name, true);
+
+    xhr.onreadystatechange = function() {
+        if (xhr.readyState == 4 && xhr.status == 200) {
+            document.getElementById("response").innerHTML = xhr.responseText;
+        }
+    };
+
+    xhr.send();
+}
+</script>
+
+</head>
+<body>
+
+<h2>Enter Your Name:</h2>
+
+<input type="text" id="username" onkeyup="checkName()" placeholder="Type your name...">
+
+<p id="response"></p>
+
+</body>
+</html>

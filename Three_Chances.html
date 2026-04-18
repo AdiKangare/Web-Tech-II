@@ -1,0 +1,77 @@
+<!--Write a PHP script to accept username and password. If in the first three chances, 
+username and password entered is correct then display second form with “Welcome 
+message” otherwise display error message. [Use Session] -->
+
+<?php
+session_start();
+
+// Set default attempts
+if (!isset($_SESSION['attempts'])) {
+    $_SESSION['attempts'] = 0;
+}
+
+$message = "";
+
+// Check form submission
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $username = $_POST['username'];
+    $password = $_POST['password'];
+
+    // Correct credentials
+    $correct_user = "admin";
+    $correct_pass = "12345";
+
+    if ($username == $correct_user && $password == $correct_pass) {
+        $_SESSION['login'] = true;
+    } else {
+        $_SESSION['attempts']++;
+        $message = "Invalid Username or Password!";
+    }
+}
+?>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login Page</title>
+</head>
+<body>
+
+<?php
+// If login successful
+if (isset($_SESSION['login']) && $_SESSION['login'] == true) {
+?>
+
+    <h2>Welcome <?php echo $_POST['username']; ?>!</h2>
+
+    <form>
+        <h3>Second Form</h3>
+        Enter Something: <input type="text"><br><br>
+        <input type="submit" value="Submit">
+    </form>
+
+<?php
+}
+// If attempts exceeded
+else if ($_SESSION['attempts'] >= 3) {
+    echo "<h3>You have exceeded maximum login attempts!</h3>";
+}
+// Otherwise show login form
+else {
+?>
+
+    <h2>Login Form</h2>
+
+    <form method="post">
+        Username: <input type="text" name="username"><br><br>
+        Password: <input type="password" name="password"><br><br>
+        <input type="submit" value="Login">
+    </form>
+
+    <p style="color:red;"><?php echo $message; ?></p>
+    <p>Attempts Left: <?php echo 3 - $_SESSION['attempts']; ?></p>
+
+<?php } ?>
+
+</body>
+</html>

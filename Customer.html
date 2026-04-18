@@ -1,0 +1,108 @@
+<!--Crete a form to accept customer information ( Name, Addr, MobNo). Once the 
+customer information is accepted, accept product information in the next form 
+(ProdName, Qty,Rate).Generate the bill for the customer in the next form. Bill should 
+contain the customer information and the information of the products entered. -->
+
+<!--Pag 1-->
+
+<?php
+session_start();
+?>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customer Details</title>
+</head>
+<body>
+
+<h2>Enter Customer Information</h2>
+
+<form action="product.php" method="post">
+    Name: <input type="text" name="name" required><br><br>
+    Address: <input type="text" name="address" required><br><br>
+    Mobile No: <input type="text" name="mobno" required><br><br>
+
+    <input type="submit" value="Next">
+</form>
+
+</body>
+</html>
+
+<!--ag 2-->
+
+<?php
+session_start();
+
+// Store customer data in session
+$_SESSION['name'] = $_POST['name'];
+$_SESSION['address'] = $_POST['address'];
+$_SESSION['mobno'] = $_POST['mobno'];
+?>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Details</title>
+</head>
+<body>
+
+<h2>Enter Product Information</h2>
+
+<form action="bill.php" method="post">
+    Product Name: <input type="text" name="pname" required><br><br>
+    Quantity: <input type="number" name="qty" required><br><br>
+    Rate: <input type="number" name="rate" required><br><br>
+
+    <input type="submit" value="Generate Bill">
+</form>
+
+</body>
+</html>
+
+<!--Page 3-->
+
+<?php
+session_start();
+
+// Get customer info
+$name = $_SESSION['name'];
+$address = $_SESSION['address'];
+$mobno = $_SESSION['mobno'];
+
+// Get product info
+$pname = $_POST['pname'];
+$qty = $_POST['qty'];
+$rate = $_POST['rate'];
+
+// Calculate total
+$total = $qty * $rate;
+?>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customer Bill</title>
+</head>
+<body>
+
+<h2>Customer Bill</h2>
+
+<h3>Customer Information</h3>
+<?php
+echo "Name: " . $name . "<br>";
+echo "Address: " . $address . "<br>";
+echo "Mobile No: " . $mobno . "<br>";
+?>
+
+<h3>Product Information</h3>
+<?php
+echo "Product Name: " . $pname . "<br>";
+echo "Quantity: " . $qty . "<br>";
+echo "Rate: " . $rate . "<br>";
+?>
+
+<h3>Total Amount: <?php echo $total; ?></h3>
+
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>jQuery Append Example</title>
+
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script>
+        $(document).ready(function(){
+
+            // Append text to paragraph
+            $("#addParaBtn").click(function(){
+                $("p").append(" <b>Welcome to jQuery world!</b>");
+            });
+
+            // Append item to ordered list
+            $("#addListBtn").click(function(){
+                $("ol").append("<li>New List Item</li>");
+            });
+
+        });
+    </script>
+</head>
+
+<body>
+
+<h2>Append Method Example</h2>
+
+<p>This is a paragraph.</p>
+
+<ol>
+    <li>Item 1</li>
+    <li>Item 2</li>
+</ol>
+
+<button id="addParaBtn">Add Text to Paragraph</button>
+<button id="addListBtn">Add List Item</button>
+
+</body>
+</html>

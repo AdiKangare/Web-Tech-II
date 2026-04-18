@@ -1,0 +1,61 @@
+<!--Php Script-->
+
+<?php
+
+// Create XML document
+$xml = new DOMDocument("1.0", "UTF-8");
+$xml->formatOutput = true;
+
+// Root element
+$bookInfo = $xml->createElement("BookInfo");
+$xml->appendChild($bookInfo);
+
+// Function to add book
+function addBook($xml, $bookInfo, $no, $name, $author, $price, $year) {
+    $book = $xml->createElement("book");
+
+    $bookno = $xml->createElement("bookno", $no);
+    $bookname = $xml->createElement("bookname", $name);
+    $authorname = $xml->createElement("authorname", $author);
+    $priceTag = $xml->createElement("price", $price);
+    $yearTag = $xml->createElement("year", $year);
+
+    $book->appendChild($bookno);
+    $book->appendChild($bookname);
+    $book->appendChild($authorname);
+    $book->appendChild($priceTag);
+    $book->appendChild($yearTag);
+
+    $bookInfo->appendChild($book);
+}
+
+// Add books
+addBook($xml, $bookInfo, 1, "JAVA", "Balguru Swami", 250, 2006);
+addBook($xml, $bookInfo, 2, "C", "Denis Ritchie", 500, 1971);
+
+// Save XML file
+$xml->save("BookInfo.xml");
+
+echo "XML file 'BookInfo.xml' created successfully!";
+?>
+
+
+<!--XML File-->
+
+<?xml version="1.0" encoding="UTF-8"?>
+<BookInfo>
+  <book>
+    <bookno>1</bookno>
+    <bookname>JAVA</bookname>
+    <authorname>Balguru Swami</authorname>
+    <price>250</price>
+    <year>2006</year>
+  </book>
+  <book>
+    <bookno>2</bookno>
+    <bookname>C</bookname>
+    <authorname>Denis Ritchie</authorname>
+    <price>500</price>
+    <year>1971</year>
+  </book>
+</BookInfo>

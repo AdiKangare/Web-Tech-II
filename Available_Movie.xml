@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<MovieCDStore>
+
+    <!-- Classical Movies -->
+    <Classical>
+        <Category>
+            <MovieTitle>The Ten Commandments</MovieTitle>
+            <ActorName>Charlton Heston</ActorName>
+            <ReleaseYear>1956</ReleaseYear>
+        </Category>
+
+        <Category>
+            <MovieTitle>Ben-Hur</MovieTitle>
+            <ActorName>Stephen Boyd</ActorName>
+            <ReleaseYear>1959</ReleaseYear>
+        </Category>
+    </Classical>
+
+    <!-- Horror Movies -->
+    <Horror>
+        <Category>
+            <MovieTitle>The Conjuring</MovieTitle>
+            <ActorName>Vera Farmiga</ActorName>
+            <ReleaseYear>2013</ReleaseYear>
+        </Category>
+
+        <Category>
+            <MovieTitle>IT</MovieTitle>
+            <ActorName>Bill Skarsgård</ActorName>
+            <ReleaseYear>2017</ReleaseYear>
+        </Category>
+    </Horror>
+
+    <!-- Action Movies -->
+    <Action>
+        <Category>
+            <MovieTitle>Avengers Endgame</MovieTitle>
+            <ActorName>Robert Downey Jr</ActorName>
+            <ReleaseYear>2019</ReleaseYear>
+        </Category>
+
+        <Category>
+            <MovieTitle>Mission Impossible</MovieTitle>
+            <ActorName>Tom Cruise</ActorName>
+            <ReleaseYear>2018</ReleaseYear>
+        </Category>
+    </Action>
+
+</MovieCDStore>

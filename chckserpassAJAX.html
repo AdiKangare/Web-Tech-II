@@ -1,0 +1,61 @@
+<!--html-->
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login Validation</title>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+$(document).ready(function(){
+    $("#loginBtn").click(function(){
+        var uname = $("#username").val();
+        var pass = $("#password").val();
+
+        $.ajax({
+            url: "checkLogin.php",
+            type: "POST",
+            data: {username: uname, password: pass},
+            success: function(response){
+                $("#result").html(response);
+            }
+        });
+    });
+});
+</script>
+
+</head>
+<body>
+
+<h2>Login Form</h2>
+
+Username: <input type="text" id="username"><br><br>
+Password: <input type="password" id="password"><br><br>
+
+<button id="loginBtn">Login</button>
+
+<br><br>
+<div id="result"></div>
+
+</body>
+</html>
+
+
+<!--php-->
+<?php
+$conn = mysqli_connect("localhost", "root", "", "login_db");
+
+$username = $_POST['username'];
+$password = $_POST['password'];
+
+$query = "SELECT * FROM users WHERE username='$username' AND password='$password'";
+$result = mysqli_query($conn, $query);
+
+if(mysqli_num_rows($result) > 0) {
+    echo "<span style='color:green;'>Valid User</span>";
+} else {
+    echo "<span style='color:red;'>Invalid User</span>";
+}
+
+mysqli_close($conn);
+?>

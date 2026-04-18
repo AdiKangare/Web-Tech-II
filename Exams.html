@@ -1,0 +1,40 @@
+<!--Write a javascript to display message ‘Exams are near, have you started preparing for?’ using alert,
+prompt and confirm boxes. Accept proper input from user and display messages accordingly.-->
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Exam Preparation</title>
+</head>
+<body>
+
+<script>
+// Alert message
+alert("Exams are near!");
+
+// Confirm box
+let startPrep = confirm("Have you started preparing for exams?");
+
+if (startPrep) {
+    // Prompt for subject
+    let subject = prompt("Great! Which subject are you preparing for?");
+    
+    if (subject !== null && subject.trim() !== "") {
+        alert("Good job! Keep studying " + subject + " 👍");
+    } else {
+        alert("Please enter a valid subject.");
+    }
+} else {
+    // If user clicks Cancel in confirm
+    let plan = prompt("You should start soon! When will you begin?");
+    
+    if (plan !== null && plan.trim() !== "") {
+        alert("Good! Start your preparation from " + plan);
+    } else {
+        alert("Don't delay! Start preparing as soon as possible.");
+    }
+}
+</script>
+
+</body>
+</html>

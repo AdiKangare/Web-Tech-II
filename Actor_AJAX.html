@@ -1,0 +1,109 @@
+<!--SQL-->
+
+CREATE TABLE Actor (
+    ano SERIAL PRIMARY KEY,
+    aname VARCHAR(50)
+);
+
+CREATE TABLE Movie (
+    mno SERIAL PRIMARY KEY,
+    mname VARCHAR(100),
+    release_year INT,
+    ano INT REFERENCES Actor(ano)
+);
+
+INSERT INTO Actor(aname) VALUES
+('Robert Downey Jr'),
+('Tom Cruise'),
+('Leonardo DiCaprio');
+
+INSERT INTO Movie(mname, release_year, ano) VALUES
+('Iron Man', 2008, 1),
+('Avengers', 2012, 1),
+('Mission Impossible', 2018, 2),
+('Top Gun', 2022, 2),
+('Inception', 2010, 3);
+
+
+<!--DB Connection.php-->
+<?php
+$conn = pg_connect("host=localhost dbname=movie_db user=postgres password=yourpassword");
+
+if (!$conn) {
+    die("Connection failed");
+}
+?>
+
+<!--Index.php-->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movie Search by Actor</title>
+
+    <script>
+        function getMovies(actorId) {
+            var xhr = new XMLHttpRequest();
+            xhr.open("GET", "fetch_movies.php?ano=" + actorId, true);
+
+            xhr.onreadystatechange = function () {
+                if (xhr.readyState == 4 && xhr.status == 200) {
+                    document.getElementById("result").innerHTML = xhr.responseText;
+                }
+            };
+
+            xhr.send();
+        }
+    </script>
+</head>
+
+<body>
+
+<h2>Select Actor</h2>
+
+<select onchange="getMovies(this.value)">
+    <option value="">--Select Actor--</option>
+    <option value="1">Robert Downey Jr</option>
+    <option value="2">Tom Cruise</option>
+    <option value="3">Leonardo DiCaprio</option>
+</select>
+
+<br><br>
+
+<div id="result"></div>
+
+</body>
+</html>
+
+<!--Movies.php-->
+<?php
+include "db.php";
+
+$ano = $_GET['ano'];
+
+$query = "SELECT Movie.mname, Movie.release_year, Actor.aname
+          FROM Movie
+          INNER JOIN Actor ON Movie.ano = Actor.ano
+          WHERE Actor.ano = $ano";
+
+$result = pg_query($conn, $query);
+
+if (pg_num_rows($result) > 0) {
+
+    echo "<h3>Movie Details</h3>";
+    echo "<table border='1' cellpadding='10'>";
+    echo "<tr><th>Actor</th><th>Movie</th><th>Year</th></tr>";
+
+    while ($row = pg_fetch_assoc($result)) {
+        echo "<tr>
+                <td>{$row['aname']}</td>
+                <td>{$row['mname']}</td>
+                <td>{$row['release_year']}</td>
+              </tr>";
+    }
+
+    echo "</table>";
+
+} else {
+    echo "No movies found for selected actor.";
+}
+?>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Bookstore>
+
+    <!-- Yoga Category -->
+    <Yoga>
+        <Book>
+            <Book_Title>Yoga for Beginners</Book_Title>
+            <Book_Author>Ramesh Patil</Book_Author>
+            <Book_Price>250</Book_Price>
+        </Book>
+
+        <Book>
+            <Book_Title>Advanced Yoga Techniques</Book_Title>
+            <Book_Author>Sneha Joshi</Book_Author>
+            <Book_Price>350</Book_Price>
+        </Book>
+    </Yoga>
+
+    <!-- Story Category -->
+    <Story>
+        <Book>
+            <Book_Title>The Magic Forest</Book_Title>
+            <Book_Author>Rahul Sharma</Book_Author>
+            <Book_Price>200</Book_Price>
+        </Book>
+
+        <Book>
+            <Book_Title>Life Tales</Book_Title>
+            <Book_Author>Neha Kulkarni</Book_Author>
+            <Book_Price>180</Book_Price>
+        </Book>
+    </Story>
+
+    <!-- Technical Category -->
+    <Technical>
+        <Book>
+            <Book_Title>Java Programming</Book_Title>
+            <Book_Author>James Gosling</Book_Author>
+            <Book_Price>500</Book_Price>
+        </Book>
+
+        <Book>
+            <Book_Title>Web Technologies</Book_Title>
+            <Book_Author>Tim Berners-Lee</Book_Author>
+            <Book_Price>600</Book_Price>
+        </Book>
+    </Technical>
+
+</Bookstore>

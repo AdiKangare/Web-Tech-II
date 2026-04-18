@@ -1,0 +1,37 @@
+<?php
+
+// Create XML object
+$xml = new DOMDocument("1.0", "UTF-8");
+$xml->formatOutput = true;
+
+// Root element
+$items = $xml->createElement("Items");
+$xml->appendChild($items);
+
+// Function to add item
+function addItem($xml, $items, $name, $price, $qty) {
+    $item = $xml->createElement("Item");
+
+    $itemName = $xml->createElement("ItemName", $name);
+    $itemPrice = $xml->createElement("ItemPrice", $price);
+    $quantity = $xml->createElement("Quantity", $qty);
+
+    $item->appendChild($itemName);
+    $item->appendChild($itemPrice);
+    $item->appendChild($quantity);
+
+    $items->appendChild($item);
+}
+
+// Add 5 items
+addItem($xml, $items, "Laptop", 50000, 2);
+addItem($xml, $items, "Mobile", 20000, 5);
+addItem($xml, $items, "Headphones", 2000, 10);
+addItem($xml, $items, "Keyboard", 1500, 7);
+addItem($xml, $items, "Mouse", 800, 12);
+
+// Save XML file
+$xml->save("Item.xml");
+
+echo "XML file 'Item.xml' created successfully!";
+?>

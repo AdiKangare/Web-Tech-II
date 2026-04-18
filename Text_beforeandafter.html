@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>jQuery Before & After Example</title>
+
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script>
+        $(document).ready(function(){
+
+            // Insert text before image
+            $("#beforeBtn").click(function(){
+                $("img").before("<p><b>This text is inserted BEFORE the image</b></p>");
+            });
+
+            // Insert text after image
+            $("#afterBtn").click(function(){
+                $("img").after("<p><b>This text is inserted AFTER the image</b></p>");
+            });
+
+        });
+    </script>
+</head>
+
+<body>
+
+<h2>jQuery before() and after() Example</h2>
+
+<button id="beforeBtn">Insert Before Image</button>
+<button id="afterBtn">Insert After Image</button>
+
+<br><br>
+
+<img src="https://via.placeholder.com/150" alt="Sample Image">
+
+</body>
+</html>

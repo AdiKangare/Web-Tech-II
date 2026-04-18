@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Remove Div using jQuery</title>
+
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script>
+        $(document).ready(function(){
+
+            // Remove div on button click
+            $("#removeBtn").click(function(){
+                $("#myDiv").remove();
+            });
+
+        });
+    </script>
+</head>
+
+<body>
+
+<h2>Remove Div Example</h2>
+
+<div id="myDiv" style="padding:20px; background-color:lightblue; margin-bottom:10px;">
+    This is a DIV section that will be removed.
+</div>
+
+<button id="removeBtn">Remove DIV</button>
+
+</body>
+</html>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<students>
+
+    <student>
+        <rollno>1</rollno>
+        <name>Rahul Sharma</name>
+        <course>BSc IT</course>
+        <year>TY</year>
+        <percentage>78</percentage>
+    </student>
+
+    <student>
+        <rollno>2</rollno>
+        <name>Sneha Patil</name>
+        <course>BCom</course>
+        <year>SY</year>
+        <percentage>82</percentage>
+    </student>
+
+    <student>
+        <rollno>3</rollno>
+        <name>Amit Kumar</name>
+        <course>BCA</course>
+        <year>FY</year>
+        <percentage>75</percentage>
+    </student>
+
+    <student>
+        <rollno>4</rollno>
+        <name>Pooja Singh</name>
+        <course>BSc CS</course>
+        <year>TY</year>
+        <percentage>88</percentage>
+    </student>
+
+    <student>
+        <rollno>5</rollno>
+        <name>Neha Joshi</name>
+        <course>BA</course>
+        <year>SY</year>
+        <percentage>80</percentage>
+    </student>
+
+</students>

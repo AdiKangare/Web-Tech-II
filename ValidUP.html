@@ -1,0 +1,49 @@
+<!--Write a Java Script Program to validate user name and password on onSubmit event.-->
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login Validation</title>
+
+    <script>
+        function validateLogin() {
+            let username = document.getElementById("username").value;
+            let password = document.getElementById("password").value;
+
+            // Username validation
+            if (username.trim() === "") {
+                alert("Username cannot be empty");
+                return false;
+            }
+
+            // Password validation
+            if (password.trim() === "") {
+                alert("Password cannot be empty");
+                return false;
+            }
+
+            // Check fixed username & password
+            if (username === "admin" && password === "12345") {
+                alert("Login Successful!");
+                return true;
+            } else {
+                alert("Invalid Username or Password");
+                return false;
+            }
+        }
+    </script>
+</head>
+
+<body>
+
+<h2>Login Form</h2>
+
+<form onsubmit="return validateLogin()">
+    Username: <input type="text" id="username"><br><br>
+    Password: <input type="password" id="password"><br><br>
+    
+    <input type="submit" value="Login">
+</form>
+
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!--Write a PHP script to accept Employee details (Eno, Ename, Address) on first page. On 
+second page accept earning (Basic, DA, HRA). On third page print Employee 
+information (Eno, Ename, Address, Basic, DA, HRA, Total) [ Use Session]-->
+
+<!--Page 1-->
+
+<?php
+session_start();
+?>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Details</title>
+</head>
+<body>
+
+<h2>Enter Employee Details</h2>
+
+<form action="emp2.php" method="post">
+    Employee No: <input type="text" name="eno" required><br><br>
+    Employee Name: <input type="text" name="ename" required><br><br>
+    Address: <input type="text" name="address" required><br><br>
+
+    <input type="submit" value="Next">
+</form>
+
+</body>
+</html>
+
+<!--Page 2-->
+
+<?php
+session_start();
+
+// Store first page data into session
+$_SESSION['eno'] = $_POST['eno'];
+$_SESSION['ename'] = $_POST['ename'];
+$_SESSION['address'] = $_POST['address'];
+?>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Earnings</title>
+</head>
+<body>
+
+<h2>Enter Earnings</h2>
+
+<form action="emp3.php" method="post">
+    Basic: <input type="number" name="basic" required><br><br>
+    DA: <input type="number" name="da" required><br><br>
+    HRA: <input type="number" name="hra" required><br><br>
+
+    <input type="submit" value="Calculate">
+</form>
+
+</body>
+</html>
+
+<!--Page 3-->
+
+<?php
+session_start();
+
+// Get session data
+$eno = $_SESSION['eno'];
+$ename = $_SESSION['ename'];
+$address = $_SESSION['address'];
+
+// Get earnings
+$basic = $_POST['basic'];
+$da = $_POST['da'];
+$hra = $_POST['hra'];
+
+// Calculate total
+$total = $basic + $da + $hra;
+?>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Information</title>
+</head>
+<body>
+
+<h2>Employee Information</h2>
+
+<?php
+echo "Employee No: " . $eno . "<br>";
+echo "Employee Name: " . $ename . "<br>";
+echo "Address: " . $address . "<br><br>";
+
+echo "Basic: " . $basic . "<br>";
+echo "DA: " . $da . "<br>";
+echo "HRA: " . $hra . "<br><br>";
+
+echo "<b>Total Salary: " . $total . "</b>";
+?>
+
+</body>
+</html>

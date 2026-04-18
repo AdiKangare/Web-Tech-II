@@ -1,0 +1,64 @@
+<!--Write a Javascript program to accept name of student, change font color to red, font size to 18 if student name is present otherwise on clicking on empty text box display image which changes its size (Use onblur, onload, onmousehover, onmouseclick, onmouseup)-->
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Name Validation</title>
+
+    <script>
+        function pageLoad() {
+            alert("Page Loaded");
+        }
+
+        function checkName() {
+            let name = document.getElementById("studentName").value;
+            let text = document.getElementById("displayText");
+            let img = document.getElementById("myImage");
+
+            if (name.trim() !== "") {
+                // Change text style
+                text.innerHTML = "Student Name: " + name;
+                text.style.color = "red";
+                text.style.fontSize = "18px";
+
+                img.style.display = "none";
+            } else {
+                // Show image if textbox is empty
+                img.style.display = "block";
+            }
+        }
+
+        function enlargeImage() {
+            let img = document.getElementById("myImage");
+            img.style.width = "300px";
+            img.style.height = "300px";
+        }
+
+        function shrinkImage() {
+            let img = document.getElementById("myImage");
+            img.style.width = "150px";
+            img.style.height = "150px";
+        }
+    </script>
+</head>
+
+<body onload="pageLoad()">
+
+<h2>Enter Student Name</h2>
+
+<input type="text" id="studentName" 
+       onblur="checkName()" 
+       placeholder="Enter name here">
+
+<p id="displayText"></p>
+
+<br>
+
+<img id="myImage" src="https://via.placeholder.com/150"
+     style="display:none; width:150px; height:150px;"
+     onmouseover="enlargeImage()" 
+     onmouseup="shrinkImage()" 
+     onclick="enlargeImage()">
+
+</body>
+</html>

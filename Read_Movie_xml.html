@@ -1,0 +1,70 @@
+<!--Movie.xml file-->
+
+
+<?xml version="1.0" encoding="UTF-8"?>
+<MovieInfo>
+
+  <Movie>
+    <MovieNo>1</MovieNo>
+    <MovieTitle>Avengers</MovieTitle>
+    <ActorName>Robert Downey Jr</ActorName>
+    <ReleaseYear>2012</ReleaseYear>
+  </Movie>
+
+  <Movie>
+    <MovieNo>2</MovieNo>
+    <MovieTitle>Batman</MovieTitle>
+    <ActorName>Christian Bale</ActorName>
+    <ReleaseYear>2008</ReleaseYear>
+  </Movie>
+
+  <Movie>
+    <MovieNo>3</MovieNo>
+    <MovieTitle>Spider-Man</MovieTitle>
+    <ActorName>Tom Holland</ActorName>
+    <ReleaseYear>2019</ReleaseYear>
+  </Movie>
+
+  <Movie>
+    <MovieNo>4</MovieNo>
+    <MovieTitle>Iron Man</MovieTitle>
+    <ActorName>Robert Downey Jr</ActorName>
+    <ReleaseYear>2008</ReleaseYear>
+  </Movie>
+
+  <Movie>
+    <MovieNo>5</MovieNo>
+    <MovieTitle>Inception</MovieTitle>
+    <ActorName>Leonardo DiCaprio</ActorName>
+    <ReleaseYear>2010</ReleaseYear>
+  </Movie>
+
+</MovieInfo>
+
+
+<!--PHP Script-->
+
+<?php
+
+// Create DOMDocument object
+$dom = new DOMDocument();
+
+// Load XML file
+$dom->load("Movie.xml");
+
+// Get all Movie nodes
+$movies = $dom->getElementsByTagName("Movie");
+
+echo "<h2>Movie Details</h2>";
+
+foreach ($movies as $movie) {
+
+    $title = $movie->getElementsByTagName("MovieTitle")->item(0)->nodeValue;
+    $actor = $movie->getElementsByTagName("ActorName")->item(0)->nodeValue;
+
+    echo "<b>Movie Title:</b> " . $title . "<br>";
+    echo "<b>Actor Name:</b> " . $actor . "<br>";
+    echo "<hr>";
+}
+
+?>

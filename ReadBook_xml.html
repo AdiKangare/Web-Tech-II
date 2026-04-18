@@ -1,0 +1,19 @@
+<?php
+
+// Load XML file into SimpleXML object
+$xml = simplexml_load_file("BookInfo.xml") 
+        or die("Error: Cannot load XML file");
+
+// Display data
+echo "<h2>Book Details</h2>";
+
+foreach ($xml->book as $book) {
+    echo "<b>Book No:</b> " . $book->bookno . "<br>";
+    echo "<b>Book Name:</b> " . $book->bookname . "<br>";
+    echo "<b>Author Name:</b> " . $book->authorname . "<br>";
+    echo "<b>Price:</b> " . $book->price . "<br>";
+    echo "<b>Year:</b> " . $book->year . "<br>";
+    echo "<hr>";
+}
+
+?>

@@ -1,0 +1,97 @@
+<!--Database-->
+CREATE DATABASE company;
+USE company;
+
+CREATE TABLE EMP (
+    eno INT PRIMARY KEY,
+    ename VARCHAR(50),
+    designation VARCHAR(50),
+    salary INT
+);
+
+INSERT INTO EMP VALUES
+(1, 'Rahul', 'Manager', 50000),
+(2, 'Sneha', 'Developer', 40000),
+(3, 'Amit', 'Tester', 30000);
+
+<!--html-->
+<!DOCTYPE html>
+<html>
+<head>
+<title>Employee Details</title>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+$(document).ready(function(){
+    $("#emp").change(function(){
+        var ename = $(this).val();
+
+        $.ajax({
+            url: "getEmployee.php",
+            type: "POST",
+            data: {ename: ename},
+            success: function(response){
+                $("#result").html(response);
+            }
+        });
+    });
+});
+</script>
+
+</head>
+<body>
+
+<h2>Select Employee Name</h2>
+
+<select id="emp">
+    <option value="">--Select--</option>
+    <option value="Rahul">Rahul</option>
+    <option value="Sneha">Sneha</option>
+    <option value="Amit">Amit</option>
+</select>
+
+<br><br>
+
+<div id="result"></div>
+
+</body>
+</html>
+
+
+<!--php-->
+<?php
+$conn = mysqli_connect("localhost", "root", "", "company");
+
+$ename = $_POST['ename'];
+
+$query = "SELECT * FROM EMP WHERE ename='$ename'";
+$result = mysqli_query($conn, $query);
+
+if(mysqli_num_rows($result) > 0) {
+
+    echo "<table border='1'>
+            <tr>
+                <th>Emp No</th>
+                <th>Name</th>
+                <th>Designation</th>
+                <th>Salary</th>
+            </tr>";
+
+    while($row = mysqli_fetch_assoc($result)) {
+        echo "<tr>
+                <td>{$row['eno']}</td>
+                <td>{$row['ename']}</td>
+                <td>{$row['designation']}</td>
+                <td>{$row['salary']}</td>
+              </tr>";
+    }
+
+    echo "</table>";
+
+} else {
+    echo "No Record Found";
+}
+
+mysqli_close($conn);
+?>

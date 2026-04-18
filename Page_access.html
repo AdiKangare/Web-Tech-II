@@ -1,0 +1,29 @@
+<!--Write a PHP script to keep track of number of times the web page has been access. 
+[Use session]-->
+
+<?php
+session_start();
+
+// Check if session variable exists
+if(isset($_SESSION['count'])) {
+    $_SESSION['count']++;
+} else {
+    $_SESSION['count'] = 1;
+}
+?>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Page Visit Counter</title>
+</head>
+<body>
+
+<h2>Page Visit Counter using Session</h2>
+
+<?php
+echo "You have visited this page " . $_SESSION['count'] . " times in this session.";
+?>
+
+</body>
+</html>

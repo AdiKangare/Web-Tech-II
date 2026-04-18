@@ -1,0 +1,76 @@
+<!--Contact.dat-->
+1|John|0221234567|9876543210|Mumbai
+2|Amit|0222345678|9123456780|Pune
+3|Sara|0223456789|9988776655|Delhi
+
+<!--index.html-->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Read Contact File using AJAX</title>
+
+    <script>
+        function loadContacts() {
+
+            var xhr = new XMLHttpRequest();
+            xhr.open("GET", "read_contact.php", true);
+
+            xhr.onreadystatechange = function () {
+                if (xhr.readyState == 4 && xhr.status == 200) {
+                    document.getElementById("result").innerHTML = xhr.responseText;
+                }
+            };
+
+            xhr.send();
+        }
+    </script>
+</head>
+
+<body>
+
+<h2>Contact Details</h2>
+
+<button onclick="loadContacts()">Print Contacts</button>
+
+<br><br>
+
+<div id="result"></div>
+
+</body>
+</html>
+
+<!--readcontact.php-->
+
+<?php
+
+$file = fopen("contact.dat", "r");
+
+echo "<h3>Contact List</h3>";
+
+echo "<table border='1' cellpadding='10'>";
+echo "<tr>
+        <th>Sr No</th>
+        <th>Name</th>
+        <th>Residence No</th>
+        <th>Mobile No</th>
+        <th>Address</th>
+      </tr>";
+
+while (($line = fgets($file)) !== false) {
+
+    $data = explode("|", trim($line));
+
+    echo "<tr>
+            <td>$data[0]</td>
+            <td>$data[1]</td>
+            <td>$data[2]</td>
+            <td>$data[3]</td>
+            <td>$data[4]</td>
+          </tr>";
+}
+
+echo "</table>";
+
+fclose($file);
+
+?>

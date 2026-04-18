@@ -1,0 +1,58 @@
+<!--Write a javascript function to validate username and password for a membership form.-->
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Membership Form</title>
+    <script>
+        function validateForm() {
+            let username = document.getElementById("username").value;
+            let password = document.getElementById("password").value;
+
+            // Username validation
+            if (username.trim() === "") {
+                alert("Username cannot be empty");
+                return false;
+            }
+
+            if (username.length < 5) {
+                alert("Username must be at least 5 characters long");
+                return false;
+            }
+
+            // Password validation
+            if (password.trim() === "") {
+                alert("Password cannot be empty");
+                return false;
+            }
+
+            if (password.length < 6) {
+                alert("Password must be at least 6 characters long");
+                return false;
+            }
+
+            // Password pattern check (at least 1 number & 1 special character)
+            let pattern = /^(?=.*[0-9])(?=.*[!@#$%^&*])/;
+
+            if (!pattern.test(password)) {
+                alert("Password must contain at least one number and one special character");
+                return false;
+            }
+
+            alert("Login Successful!");
+            return true;
+        }
+    </script>
+</head>
+<body>
+
+<h2>Membership Form</h2>
+
+<form onsubmit="return validateForm()">
+    Username: <input type="text" id="username"><br><br>
+    Password: <input type="password" id="password"><br><br>
+    <input type="submit" value="Login">
+</form>
+
+</body>
+</html>

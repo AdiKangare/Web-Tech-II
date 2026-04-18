@@ -1,0 +1,78 @@
+<!--html-->
+<!DOCTYPE html>
+<html>
+<head>
+<title>AJAX Suggestion Example</title>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+$(document).ready(function(){
+    $("#name").keyup(function(){
+        var input = $(this).val();
+
+        if(input != ""){
+            $.ajax({
+                url: "suggest.php",
+                type: "POST",
+                data: {query: input},
+                success: function(data){
+                    $("#suggestions").html(data).show();
+                }
+            });
+        } else {
+            $("#suggestions").hide();
+        }
+    });
+});
+</script>
+
+<style>
+#suggestions {
+    border: 1px solid gray;
+    width: 200px;
+    display: none;
+    background: #f9f9f9;
+}
+#suggestions div {
+    padding: 5px;
+    cursor: pointer;
+}
+#suggestions div:hover {
+    background: #ddd;
+}
+</style>
+
+</head>
+<body>
+
+<h2>Search Name</h2>
+
+<input type="text" id="name" placeholder="Type here...">
+
+<div id="suggestions"></div>
+
+</body>
+</html>
+
+
+<!--php-->
+<?php
+
+$names = array(
+    "Amit", "Anil", "Akash", "Ajay",
+    "Rahul", "Ramesh", "Rohit",
+    "Sneha", "Sonal", "Suresh",
+    "Neha", "Nikhil", "Nisha"
+);
+
+$query = $_POST['query'];
+
+if($query != "") {
+    foreach($names as $name) {
+        if(stripos($name, $query) !== false) {
+            echo "<div>$name</div>";
+        }
+    }
+}
+?>

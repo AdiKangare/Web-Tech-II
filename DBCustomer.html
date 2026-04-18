@@ -1,0 +1,114 @@
+<!--Databases-->
+CREATE DATABASE shop;
+USE shop;
+
+CREATE TABLE CUSTOMER (
+    cno INT PRIMARY KEY,
+    cname VARCHAR(50),
+    city VARCHAR(50)
+);
+
+CREATE TABLE ORDERS (
+    ono INT PRIMARY KEY,
+    odate DATE,
+    shipping_address VARCHAR(100),
+    cno INT,
+    FOREIGN KEY (cno) REFERENCES CUSTOMER(cno)
+);
+
+INSERT INTO CUSTOMER VALUES
+(1, 'Rahul', 'Mumbai'),
+(2, 'Sneha', 'Pune'),
+(3, 'Amit', 'Nashik');
+
+INSERT INTO ORDERS VALUES
+(101, '2024-01-10', 'Mumbai Address', 1),
+(102, '2024-02-12', 'Mumbai Address', 1),
+(103, '2024-03-05', 'Pune Address', 2);
+
+<!--html-->
+<!DOCTYPE html>
+<html>
+<head>
+<title>Customer Orders</title>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+$(document).ready(function(){
+    $("#customer").change(function(){
+        var cname = $(this).val();
+
+        $.ajax({
+            url: "getOrders.php",
+            type: "POST",
+            data: {cname: cname},
+            success: function(response){
+                $("#result").html(response);
+            }
+        });
+    });
+});
+</script>
+
+</head>
+<body>
+
+<h2>Select Customer Name</h2>
+
+<select id="customer">
+    <option value="">--Select--</option>
+    <option value="Rahul">Rahul</option>
+    <option value="Sneha">Sneha</option>
+    <option value="Amit">Amit</option>
+</select>
+
+<br><br>
+
+<div id="result"></div>
+
+</body>
+</html>
+
+<!--php-->
+<?php
+$conn = mysqli_connect("localhost", "root", "", "shop");
+
+$cname = $_POST['cname'];
+
+$query = "
+SELECT CUSTOMER.cname, ORDERS.ono, ORDERS.odate, ORDERS.shipping_address
+FROM CUSTOMER
+JOIN ORDERS ON CUSTOMER.cno = ORDERS.cno
+WHERE CUSTOMER.cname = '$cname'
+";
+
+$result = mysqli_query($conn, $query);
+
+if(mysqli_num_rows($result) > 0) {
+
+    echo "<table border='1'>
+            <tr>
+                <th>Customer Name</th>
+                <th>Order No</th>
+                <th>Order Date</th>
+                <th>Shipping Address</th>
+            </tr>";
+
+    while($row = mysqli_fetch_assoc($result)) {
+        echo "<tr>
+                <td>{$row['cname']}</td>
+                <td>{$row['ono']}</td>
+                <td>{$row['odate']}</td>
+                <td>{$row['shipping_address']}</td>
+              </tr>";
+    }
+
+    echo "</table>";
+
+} else {
+    echo "No Orders Found";
+}
+
+mysqli_close($conn);
+?>

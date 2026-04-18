@@ -1,0 +1,90 @@
+<!--DATABASE-->
+CREATE TABLE TEACHER (
+    tno INT PRIMARY KEY,
+    tname VARCHAR(50),
+    qualification VARCHAR(50),
+    salary DOUBLE
+);
+
+INSERT INTO TEACHER VALUES
+(1, 'Amit', 'MSc', 50000),
+(2, 'Neha', 'PhD', 80000),
+(3, 'Raj', 'MEd', 45000);
+
+<!--index.html-->
+<!DOCTYPE html>
+<html>
+<head>
+<title>Teacher Details</title>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+$(document).ready(function(){
+    $("#teacher").change(function(){
+        var name = $(this).val();
+
+        $.ajax({
+            url: "getTeacher.php",
+            type: "POST",
+            data: {tname: name},
+            success: function(data){
+                $("#result").html(data);
+            }
+        });
+    });
+});
+</script>
+
+</head>
+<body>
+
+<h2>Select Teacher Name</h2>
+
+<select id="teacher">
+    <option value="">--Select--</option>
+    <option value="Amit Sharma">Amit Sharma</option>
+    <option value="Neha Patil">Neha Patil</option>
+    <option value="Rahul Jain">Rahul Jain</option>
+</select>
+
+<br><br>
+
+<div id="result"></div>
+
+</body>
+</html>
+<!--Php-->
+<?php
+$conn = mysqli_connect("localhost", "root", "", "school");
+
+$tname = $_POST['tname'];
+
+$query = "SELECT * FROM TEACHER WHERE tname='$tname'";
+$result = mysqli_query($conn, $query);
+
+if(mysqli_num_rows($result) > 0) {
+    echo "<table border='1'>
+            <tr>
+                <th>TNo</th>
+                <th>Name</th>
+                <th>Qualification</th>
+                <th>Salary</th>
+            </tr>";
+
+    while($row = mysqli_fetch_assoc($result)) {
+        echo "<tr>
+                <td>{$row['tno']}</td>
+                <td>{$row['tname']}</td>
+                <td>{$row['qualification']}</td>
+                <td>{$row['salary']}</td>
+              </tr>";
+    }
+
+    echo "</table>";
+} else {
+    echo "No Record Found";
+}
+
+mysqli_close($conn);
+?>

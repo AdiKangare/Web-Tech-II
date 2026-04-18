@@ -1,0 +1,91 @@
+<!--xml-->
+<?xml version="1.0" encoding="UTF-8"?>
+<books>
+    <book>
+        <title>Java Programming</title>
+        <author>James Gosling</author>
+        <year>2015</year>
+        <price>500</price>
+    </book>
+
+    <book>
+        <title>Python Basics</title>
+        <author>Guido van Rossum</author>
+        <year>2018</year>
+        <price>400</price>
+    </book>
+
+    <book>
+        <title>Web Technology</title>
+        <author>Tim Berners-Lee</author>
+        <year>2020</year>
+        <price>600</price>
+    </book>
+</books>
+
+<!--html-->
+<!DOCTYPE html>
+<html>
+<head>
+<title>Book Details using AJAX XML</title>
+
+<script>
+function showBook() {
+    var title = document.getElementById("book").value;
+
+    if(title == "") {
+        document.getElementById("result").innerHTML = "";
+        return;
+    }
+
+    var xhr = new XMLHttpRequest();
+
+    xhr.onreadystatechange = function() {
+        if(xhr.readyState == 4 && xhr.status == 200) {
+            
+            var xmlDoc = xhr.responseXML;
+            var books = xmlDoc.getElementsByTagName("book");
+            var output = "";
+
+            for(var i=0; i<books.length; i++) {
+                var btitle = books[i].getElementsByTagName("title")[0].childNodes[0].nodeValue;
+
+                if(btitle == title) {
+                    var author = books[i].getElementsByTagName("author")[0].childNodes[0].nodeValue;
+                    var year = books[i].getElementsByTagName("year")[0].childNodes[0].nodeValue;
+                    var price = books[i].getElementsByTagName("price")[0].childNodes[0].nodeValue;
+
+                    output = "<table border='1'>" +
+                             "<tr><th>Title</th><th>Author</th><th>Year</th><th>Price</th></tr>" +
+                             "<tr><td>"+btitle+"</td><td>"+author+"</td><td>"+year+"</td><td>"+price+"</td></tr>" +
+                             "</table>";
+                }
+            }
+
+            document.getElementById("result").innerHTML = output;
+        }
+    };
+
+    xhr.open("GET", "books.xml", true);
+    xhr.send();
+}
+</script>
+
+</head>
+<body>
+
+<h2>Select Book Name</h2>
+
+<select id="book" onchange="showBook()">
+    <option value="">--Select--</option>
+    <option value="Java Programming">Java Programming</option>
+    <option value="Python Basics">Python Basics</option>
+    <option value="Web Technology">Web Technology</option>
+</select>
+
+<br><br>
+
+<div id="result"></div>
+
+</body>
+</html>

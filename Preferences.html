@@ -1,0 +1,111 @@
+<!--Write a PHP script to change the preferences of your web page like font style, font 
+size, font color,background color using cookie. Display selected setting on next web 
+page and actual implementation (with new settings) on third page.-->
+
+<!--First Page-->
+
+<?php
+// preferences.php
+?>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Set Preferences</title>
+</head>
+<body>
+
+<h2>Select Your Preferences</h2>
+
+<form action="setcookie.php" method="post">
+    Font Style:
+    <select name="font">
+        <option value="Arial">Arial</option>
+        <option value="Verdana">Verdana</option>
+        <option value="Courier">Courier</option>
+    </select><br><br>
+
+    Font Size:
+    <input type="number" name="size" value="16"><br><br>
+
+    Font Color:
+    <input type="color" name="color"><br><br>
+
+    Background Color:
+    <input type="color" name="bgcolor"><br><br>
+
+    <input type="submit" value="Save Preferences">
+</form>
+
+</body>
+</html>
+
+
+<!-- Second Page-->
+
+<?php
+// setcookie.php
+
+$font = $_POST['font'];
+$size = $_POST['size'];
+$color = $_POST['color'];
+$bgcolor = $_POST['bgcolor'];
+
+// Set cookies (valid for 1 hour)
+setcookie("font", $font, time()+3600);
+setcookie("size", $size, time()+3600);
+setcookie("color", $color, time()+3600);
+setcookie("bgcolor", $bgcolor, time()+3600);
+?>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Preferences Saved</title>
+</head>
+<body>
+
+<h2>Your Selected Preferences</h2>
+
+<?php
+echo "Font Style: " . $font . "<br>";
+echo "Font Size: " . $size . "<br>";
+echo "Font Color: " . $color . "<br>";
+echo "Background Color: " . $bgcolor . "<br>";
+?>
+
+<br>
+<a href="apply.php">Apply Settings</a>
+
+</body>
+</html>
+
+<!--Third Page-->
+
+<?php
+// apply.php
+
+$font = $_COOKIE['font'];
+$size = $_COOKIE['size'];
+$color = $_COOKIE['color'];
+$bgcolor = $_COOKIE['bgcolor'];
+?>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Apply Preferences</title>
+</head>
+
+<body style="
+    font-family: <?php echo $font; ?>;
+    font-size: <?php echo $size; ?>px;
+    color: <?php echo $color; ?>;
+    background-color: <?php echo $bgcolor; ?>;
+">
+
+<h2>Preferences Applied Successfully!</h2>
+
+<p>This page is displayed using your selected settings.</p>
+
+</body>
+</html>
